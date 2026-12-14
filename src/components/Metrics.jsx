@@ -72,10 +72,17 @@ const metrics = [
     icon: Award,
   },
   {
-    value: "Top 10",
-    label: "EY Distinguished Technologist",
+    value: "EY OpenAI",
+    label: "Hackathon Winner",
     description:
-      "Among the top 10 for the EY Distinguished Technologist Award",
+      "Won by providing an end-to-end unified cybersecurity platform to identify vulnerabilities and implement fixes.",
+    icon: Award,
+  },
+  {
+    value: "TokenOps",
+    label: "White Paper",
+    description: "Read the EY TokenOps white paper",
+    href: "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/insights/ai/documents/ey-gl-token-ops-12-2026.pdf",
     icon: Award,
   },
 ];
@@ -108,7 +115,18 @@ function MetricCard({ metric }) {
 
         {/* Description */}
         <div className="mt-2 text-sm leading-6 text-slate-400">
-          {metric.description}
+          {metric.href ? (
+            <a
+              href={metric.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-cyan-300 underline decoration-cyan-300/40 underline-offset-4 hover:text-white"
+            >
+              {metric.description}
+            </a>
+          ) : (
+            metric.description
+          )}
         </div>
 
       </div>
