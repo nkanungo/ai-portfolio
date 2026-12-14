@@ -219,16 +219,20 @@ const Contact = () => {
                   );
                 })}
 
-                <motion.a
-                  href="/ai-portfolio/resume.pdf"
-                  download="Nihar_Kanungo_Resume.pdf"
+                <motion.button
+                  type="button"
+                  onClick={() =>
+                    window.alert(
+                      'Contact nihar.kanungo@gmail.com if you are a recruiter.'
+                    )
+                  }
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.96 }}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg font-semibold text-sm bg-gradient-to-r from-accent-cyan to-accent-purple text-white hover:shadow-lg hover:shadow-accent-cyan/30 transition-all duration-300"
                 >
                   <Download className="w-4 h-4" />
                   Download Resume
-                </motion.a>
+                </motion.button>
 
               </div>
 
